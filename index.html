@@ -33,6 +33,38 @@
             overflow-x: hidden;
         }
 
+        /* Loading Animation */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--black);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin-bottom: 2rem;
+            border: 3px solid var(--light-green);
+            padding: 5px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(144, 238, 144, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(144, 238, 144, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(144, 238, 144, 0); }
+        }
+
         /* Liquid background effect with floating circles */
         .liquid-bg {
             position: fixed;
@@ -87,6 +119,15 @@
             animation-direction: reverse;
         }
 
+        .glowing-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--light-green) 0%, transparent 70%);
+            opacity: 0.4;
+            filter: blur(10px);
+            animation: glow 3s infinite alternate;
+        }
+
         @keyframes float {
             0% { transform: translate(0, 0) rotate(0deg); }
             25% { transform: translate(20px, 20px) rotate(90deg); }
@@ -95,18 +136,37 @@
             100% { transform: translate(0, 0) rotate(360deg); }
         }
 
+        @keyframes glow {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 0.6; transform: scale(1.1); }
+        }
+
         /* Navigation */
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 1.5rem 5%;
-            background-color: rgba(10, 10, 10, 0.9);
+            background-color: rgba(10, 10, 10, 0.95);
             position: fixed;
             top: 0;
             width: 100%;
             z-index: 100;
             border-bottom: 2px solid var(--light-green);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid var(--light-green);
         }
 
         .logo {
@@ -177,6 +237,7 @@
         /* Home section */
         #home {
             text-align: center;
+            overflow: hidden;
         }
 
         .hero {
@@ -184,10 +245,61 @@
             margin: 0 auto;
         }
 
-        .hero h1 {
+        .profile-container {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid var(--light-green);
+            margin: 0 auto 2rem;
+            padding: 5px;
+            background: var(--dark-gray);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .profile-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--light-green) 0%, transparent 70%);
+            opacity: 0.4;
+            filter: blur(15px);
+            animation: glow 3s infinite alternate;
+            z-index: -1;
+        }
+
+        .typed-text {
             font-size: 3.5rem;
             margin-bottom: 1rem;
             color: var(--light-green);
+            min-height: 120px;
+        }
+
+        .typed-cursor {
+            color: var(--light-green);
+            font-size: 3.5rem;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
         }
 
         .hero h2 {
@@ -201,6 +313,49 @@
             line-height: 1.6;
             margin-bottom: 2rem;
             color: #ccc;
+        }
+
+        .code-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 600px;
+            text-align: left;
+            border-left: 4px solid var(--light-green);
+            font-family: 'Courier New', monospace;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: var(--light-green);
+            font-size: 0.9rem;
+        }
+
+        .code-line {
+            margin-bottom: 0.5rem;
+            color: #ccc;
+        }
+
+        .code-comment {
+            color: #6a9955;
+        }
+
+        .code-keyword {
+            color: #569cd6;
+        }
+
+        .code-string {
+            color: #ce9178;
+        }
+
+        .code-function {
+            color: #dcdcaa;
         }
 
         .highlight {
@@ -224,6 +379,7 @@
             justify-content: center;
             gap: 2rem;
             margin-top: 3rem;
+            flex-wrap: wrap;
         }
 
         .social-link {
@@ -233,6 +389,7 @@
             text-decoration: none;
             color: var(--white);
             transition: var(--transition);
+            width: 90px;
         }
 
         .social-link:hover {
@@ -300,26 +457,51 @@
             color: #ccc;
         }
 
-        .skills-container {
+        .skills-categories {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 2rem;
             margin-top: 3rem;
         }
 
         .skill-category {
             background: rgba(255, 255, 255, 0.05);
-            border-radius: 10px;
+            border-radius: 15px;
             padding: 2rem;
             text-align: center;
             transition: var(--transition);
             border: 1px solid rgba(144, 238, 144, 0.2);
+            position: relative;
+            overflow: hidden;
         }
 
         .skill-category:hover {
             transform: translateY(-10px);
             border-color: var(--light-green);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .skill-category::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--light-green) 0%, transparent 70%);
+            opacity: 0.1;
+            animation: rotate 20s linear infinite;
+            z-index: 0;
+        }
+
+        .skill-category > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
         .skill-category h3 {
@@ -340,6 +522,7 @@
             flex-direction: column;
             align-items: center;
             gap: 0.5rem;
+            width: 80px;
         }
 
         .skill-icon {
@@ -352,15 +535,154 @@
             border-radius: 10px;
             font-size: 2rem;
             color: var(--light-green);
+            transition: var(--transition);
+        }
+
+        .skill-item:hover .skill-icon {
+            background: rgba(144, 238, 144, 0.1);
+            transform: scale(1.1);
         }
 
         .skill-name {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Professional Journey Section */
+        #journey {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .journey-quote {
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--light-green);
+            font-style: italic;
+            position: relative;
+            padding: 0 2rem;
+        }
+
+        .journey-quote::before, .journey-quote::after {
+            content: '"';
+            font-size: 3rem;
+            color: var(--light-green);
+            opacity: 0.5;
+            position: absolute;
+            top: -20px;
+        }
+
+        .journey-quote::before {
+            left: 0;
+        }
+
+        .journey-quote::after {
+            right: 0;
+        }
+
+        .journey-container {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .journey-section {
+            margin-bottom: 4rem;
+        }
+
+        .journey-section h3 {
+            font-size: 2rem;
+            color: var(--light-green);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .journey-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--light-green);
+        }
+
+        .journey-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .journey-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: var(--transition);
+            border: 1px solid rgba(144, 238, 144, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .journey-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--light-green);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .journey-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--light-green) 0%, transparent 70%);
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .journey-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .journey-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .journey-title {
+            font-size: 1.5rem;
+            color: var(--light-green);
+            font-weight: 600;
+        }
+
+        .journey-date {
+            color: var(--light-green);
             font-size: 0.9rem;
+            background: rgba(144, 238, 144, 0.1);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .journey-description {
+            color: #ccc;
+            line-height: 1.6;
+            font-size: 0.95rem;
         }
 
         /* Projects section */
         #projects {
-            background: rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0, 0.9);
         }
 
         .projects-grid {
@@ -376,6 +698,7 @@
             overflow: hidden;
             transition: var(--transition);
             border: 1px solid rgba(144, 238, 144, 0.1);
+            position: relative;
         }
 
         .project-card:hover {
@@ -450,6 +773,10 @@
         }
 
         /* Contact section */
+        #contact {
+            background: rgba(0, 0, 0, 0.7);
+        }
+
         .contact-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -536,7 +863,7 @@
         .admin-panel {
             display: none;
             padding: 2rem;
-            background: rgba(0, 0, 0, 0.9);
+            background: rgba(0, 0, 0, 0.95);
             min-height: 100vh;
             position: fixed;
             top: 0;
@@ -679,6 +1006,18 @@
             font-size: 0.9rem;
         }
 
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .nav-links {
@@ -709,7 +1048,12 @@
                 display: block;
             }
 
-            .hero h1 {
+            .typed-text {
+                font-size: 2.5rem;
+                min-height: 100px;
+            }
+
+            .typed-cursor {
                 font-size: 2.5rem;
             }
 
@@ -723,13 +1067,31 @@
             }
 
             .social-links {
-                flex-wrap: wrap;
                 gap: 1.5rem;
+            }
+
+            .social-link {
+                width: 80px;
+            }
+
+            .journey-items {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-categories {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <img src="https://cdn.discordapp.com/attachments/1428012078349684776/1448225769498345502/def2bc725ecd299876e3cd8b90cd7b72.png?ex=69465a5a&is=694508da&hm=d68d1c3ab194184e0221ccd66a6a0adc2dc3510d6224475043d93fc3febc0722&" alt="Lunious Logo" class="loading-logo">
+        <h2 style="color: var(--light-green); margin-bottom: 1rem;">Loading Portfolio...</h2>
+        <div class="spinner"></div>
+    </div>
+
     <!-- Liquid Background with Circles -->
     <div class="liquid-bg">
         <div class="liquid-circle circle-1"></div>
@@ -740,13 +1102,17 @@
 
     <!-- Navigation -->
     <nav>
-        <div class="logo">Lunious<span>Portfolio</span></div>
+        <div class="logo-container">
+            <img src="https://cdn.discordapp.com/attachments/1428012078349684776/1448225769498345502/def2bc725ecd299876e3cd8b90cd7b72.png?ex=69465a5a&is=694508da&hm=d68d1c3ab194184e0221ccd66a6a0adc2dc3510d6224475043d93fc3febc0722&" alt="Lunious Logo" class="nav-logo">
+            <div class="logo">Lunious<span>Portfolio</span></div>
+        </div>
         <div class="menu-toggle" id="menuToggle">
             <i class="fas fa-bars"></i>
         </div>
         <ul class="nav-links" id="navLinks">
             <li><a href="#home" class="nav-link active">Home</a></li>
-            <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+            <li><a href="#portfolio" class="nav-link">Skills</a></li>
+            <li><a href="#journey" class="nav-link">Journey</a></li>
             <li><a href="#projects" class="nav-link">Projects</a></li>
             <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
@@ -755,20 +1121,48 @@
     <!-- Home Section -->
     <section id="home">
         <div class="hero">
-            <h1>Lunious Portfolio</h1>
+            <div class="profile-container">
+                <div class="profile-glow"></div>
+                <div class="profile-img">
+                    <img src="https://cdn.discordapp.com/attachments/1428012078349684776/1448225769498345502/def2bc725ecd299876e3cd8b90cd7b72.png?ex=69465a5a&is=694508da&hm=d68d1c3ab194184e0221ccd66a6a0adc2dc3510d6224475043d93fc3febc0722&" alt="Lunious">
+                </div>
+            </div>
+            
+            <div class="typed-text" id="typedText"></div>
+            
             <h2>Web Developer & Designer</h2>
             <p>
                 I'm a <span class="highlight">19-year-old professional website developer and designer</span> with extensive experience in creating modern, responsive, and user-friendly web solutions. My passion for technology and design started at a young age, driving me to constantly explore new frameworks and design trends.
             </p>
             
-            <div class="experience-box">
+            <div class="code-container fade-in">
+                <div class="code-header">
+                    <span>developer.js</span>
+                    <span>Lunious Edition</span>
+                </div>
+                <div class="code-line"><span class="code-comment">// Creating digital experiences since 2019</span></div>
+                <div class="code-line"><span class="code-keyword">class</span> <span class="code-function">Lunious</span> {</div>
+                <div class="code-line">&nbsp;&nbsp;<span class="code-keyword">constructor</span>() {</div>
+                <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">this</span>.name = <span class="code-string">"Lunious"</span>;</div>
+                <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">this</span>.role = <span class="code-string">"Full-Stack Developer"</span>;</div>
+                <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">this</span>.experience = <span class="code-string">"4+ Years"</span>;</div>
+                <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">this</span>.passion = <span class="code-string">"Creating Amazing Web Experiences"</span>;</div>
+                <div class="code-line">&nbsp;&nbsp;}</div>
+                <div class="code-line"></div>
+                <div class="code-line">&nbsp;&nbsp;<span class="code-function">createProject</span>(idea) {</div>
+                <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-string">`Transforming ${idea} into reality`</span>;</div>
+                <div class="code-line">&nbsp;&nbsp;}</div>
+                <div class="code-line">}</div>
+            </div>
+            
+            <div class="experience-box fade-in">
                 <p>
                     With <span class="highlight">over 4 years of dedicated web development experience</span>, I have successfully delivered numerous projects ranging from simple landing pages to complex full-stack applications. My expertise spans across front-end and back-end technologies, allowing me to provide comprehensive solutions tailored to client needs.
                 </p>
             </div>
 
             <!-- Social Links -->
-            <div class="social-links">
+            <div class="social-links fade-in">
                 <a href="https://discord.com/users/mrlunious" target="_blank" class="social-link" title="Send Friend Request">
                     <div class="social-icon">
                         <i class="fab fa-discord"></i>
@@ -803,37 +1197,15 @@
     <!-- Portfolio Section -->
     <section id="portfolio">
         <h1 class="section-title">My Skills</h1>
-        <p class="intro-text">
+        <p class="intro-text fade-in">
             As a passionate full-stack developer, I've dedicated myself to mastering both front-end and back-end technologies to create comprehensive web solutions. My journey began with front-end development, where I fell in love with crafting beautiful, user-friendly interfaces. Over time, I expanded my expertise to include back-end systems, databases, and server management, allowing me to build complete, scalable applications from the ground up.
         </p>
         
-        <div class="skills-container">
-            <div class="skill-category">
-                <h3>Full Stack Development</h3>
-                <div class="skill-icons">
-                    <div class="skill-item">
-                        <div class="skill-icon">
-                            <i class="fas fa-layer-group"></i>
-                        </div>
-                        <div class="skill-name">Full Stack</div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-icon">
-                            <i class="fab fa-node-js"></i>
-                        </div>
-                        <div class="skill-name">Node.js</div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-icon">
-                            <i class="fas fa-database"></i>
-                        </div>
-                        <div class="skill-name">MongoDB</div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="skill-category">
-                <h3>Front End</h3>
+        <div class="skills-categories">
+            <!-- Frontend Development -->
+            <div class="skill-category fade-in">
+                <div class="glowing-circle" style="width: 100px; height: 100px; top: -30px; right: -30px;"></div>
+                <h3>Frontend Development</h3>
                 <div class="skill-icons">
                     <div class="skill-item">
                         <div class="skill-icon">
@@ -859,12 +1231,44 @@
                         </div>
                         <div class="skill-name">React</div>
                     </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fab fa-vuejs"></i>
+                        </div>
+                        <div class="skill-name">Vue.js</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fab fa-angular"></i>
+                        </div>
+                        <div class="skill-name">Angular</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fab fa-sass"></i>
+                        </div>
+                        <div class="skill-name">Sass</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fab fa-bootstrap"></i>
+                        </div>
+                        <div class="skill-name">Bootstrap</div>
+                    </div>
                 </div>
             </div>
             
-            <div class="skill-category">
-                <h3>Back End</h3>
+            <!-- Backend Development -->
+            <div class="skill-category fade-in">
+                <div class="glowing-circle" style="width: 80px; height: 80px; bottom: -20px; left: -20px;"></div>
+                <h3>Backend Development</h3>
                 <div class="skill-icons">
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fab fa-node-js"></i>
+                        </div>
+                        <div class="skill-name">Node.js</div>
+                    </div>
                     <div class="skill-item">
                         <div class="skill-icon">
                             <i class="fab fa-python"></i>
@@ -879,9 +1283,270 @@
                     </div>
                     <div class="skill-item">
                         <div class="skill-icon">
+                            <i class="fab fa-java"></i>
+                        </div>
+                        <div class="skill-name">Java</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
                             <i class="fas fa-server"></i>
                         </div>
                         <div class="skill-name">Express.js</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fab fa-laravel"></i>
+                        </div>
+                        <div class="skill-name">Laravel</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- UI/UX Design -->
+            <div class="skill-category fade-in">
+                <div class="glowing-circle" style="width: 120px; height: 120px; top: -40px; left: -40px;"></div>
+                <h3>UI/UX Design</h3>
+                <div class="skill-icons">
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fab fa-figma"></i>
+                        </div>
+                        <div class="skill-name">Figma</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fab fa-adobe"></i>
+                        </div>
+                        <div class="skill-name">Adobe XD</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <div class="skill-name">Illustrator</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <div class="skill-name">Photoshop</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <div class="skill-name">After Effects</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cloud & DevOps -->
+            <div class="skill-category fade-in">
+                <div class="glowing-circle" style="width: 90px; height: 90px; bottom: -25px; right: -25px;"></div>
+                <h3>Cloud & DevOps</h3>
+                <div class="skill-icons">
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fab fa-aws"></i>
+                        </div>
+                        <div class="skill-name">AWS</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fab fa-docker"></i>
+                        </div>
+                        <div class="skill-name">Docker</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fab fa-git-alt"></i>
+                        </div>
+                        <div class="skill-name">Git</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fab fa-jenkins"></i>
+                        </div>
+                        <div class="skill-name">Jenkins</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fab fa-ubuntu"></i>
+                        </div>
+                        <div class="skill-name">Linux</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tools & Technologies -->
+            <div class="skill-category fade-in">
+                <div class="glowing-circle" style="width: 110px; height: 110px; top: -35px; right: -35px;"></div>
+                <h3>Tools & Technologies</h3>
+                <div class="skill-icons">
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="skill-name">MongoDB</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="skill-name">MySQL</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fab fa-github"></i>
+                        </div>
+                        <div class="skill-name">GitHub</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fab fa-npm"></i>
+                        </div>
+                        <div class="skill-name">npm</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fab fa-yarn"></i>
+                        </div>
+                        <div class="skill-name">Yarn</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fab fa-wordpress"></i>
+                        </div>
+                        <div class="skill-name">WordPress</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fab fa-firefox"></i>
+                        </div>
+                        <div class="skill-name">Firebase</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <div class="skill-name">VS Code</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Creative Skills -->
+            <div class="skill-category fade-in">
+                <div class="glowing-circle" style="width: 70px; height: 70px; bottom: -15px; left: -15px;"></div>
+                <h3>Creative Skills</h3>
+                <div class="skill-icons">
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="skill-name">AI Integration</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="skill-name">Responsive Design</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="skill-name">Web Performance</div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="skill-name">Web Security</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Journey Section -->
+    <section id="journey">
+        <h1 class="section-title">Professional Journey</h1>
+        <div class="journey-quote fade-in">
+            "Transforming ideas into digital reality, one project at a time"
+        </div>
+        
+        <div class="journey-container">
+            <div class="journey-section">
+                <h3>Career Timeline</h3>
+                <div class="journey-items">
+                    <div class="journey-card fade-in">
+                        <div class="journey-header">
+                            <div class="journey-title">Scraping Expert</div>
+                            <div class="journey-date">2020 - 2022</div>
+                        </div>
+                        <div class="journey-description">
+                            <p>Began my journey in web development by mastering web scraping techniques using Python, BeautifulSoup, and Selenium. Developed automated data extraction systems for various clients, processing millions of data points with 99.8% accuracy.</p>
+                            <p>Specialized in bypassing anti-scraping mechanisms and building robust scrapers that could handle dynamic content, JavaScript-rendered pages, and complex authentication systems. Created custom APIs for clients to access real-time data from multiple sources.</p>
+                            <p>Worked with e-commerce platforms, social media analytics, and market research firms to gather competitive intelligence and business insights. Optimized scraping algorithms for speed and efficiency while maintaining data integrity.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="journey-card fade-in">
+                        <div class="journey-header">
+                            <div class="journey-title">Extension Developer</div>
+                            <div class="journey-date">2021 - 2024</div>
+                        </div>
+                        <div class="journey-description">
+                            <p>Expanded into browser extension development, creating powerful tools for Chrome, Firefox, and Edge. Developed productivity extensions that have been downloaded by over 50,000 users worldwide with an average rating of 4.8 stars.</p>
+                            <p>Specialized in building extensions for content filtering, ad-blocking, productivity enhancement, and data visualization. Mastered the Chrome Extension Manifest V3 and implemented modern web APIs for seamless browser integration.</p>
+                            <p>Created extensions for popular platforms like YouTube, Twitter, and GitHub that added custom features and improved user experience. Focused on security, performance optimization, and user privacy while maintaining extension functionality.</p>
+                            <p>Published extensions on official web stores, managed user feedback, and implemented continuous updates based on community suggestions and browser updates.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="journey-card fade-in">
+                        <div class="journey-header">
+                            <div class="journey-title">AI & Full-Stack Developer</div>
+                            <div class="journey-date">2023 - Present</div>
+                        </div>
+                        <div class="journey-description">
+                            <p>Currently leading full-stack development projects with AI integration. Building sophisticated web applications using MERN stack (MongoDB, Express.js, React, Node.js) with machine learning capabilities.</p>
+                            <p>Developing AI-powered tools for content generation, data analysis, and predictive modeling. Implementing OpenAI APIs, TensorFlow.js, and custom neural networks for various business applications.</p>
+                            <p>Creating responsive, scalable web applications with modern architectures like microservices and serverless functions. Focus on performance optimization, security best practices, and cloud deployment (AWS, Google Cloud).</p>
+                            <p>Leading development teams, managing project timelines, and collaborating with clients to transform complex requirements into efficient digital solutions. Continuously learning and implementing cutting-edge technologies in web development.</p>
+                            <p>Working on projects ranging from SaaS platforms to enterprise solutions, with a focus on creating intuitive user interfaces and robust backend systems that can handle high traffic and complex data processing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="journey-section">
+                <h3>Educational Journey</h3>
+                <div class="journey-items">
+                    <div class="journey-card fade-in">
+                        <div class="journey-header">
+                            <div class="journey-title">Self-Taught Developer</div>
+                            <div class="journey-date">2019 - Present</div>
+                        </div>
+                        <div class="journey-description">
+                            <p>Began coding journey at age 15 through online platforms like freeCodeCamp, Coursera, and Udemy. Completed over 50 courses in web development, data structures, algorithms, and software engineering principles.</p>
+                            <p>Earned certifications in Full Stack Development, Python Programming, JavaScript Algorithms, and Cloud Computing. Consistently ranked in top 10% of coding challenge platforms like LeetCode and HackerRank.</p>
+                            <p>Received scholarships for advanced programming courses and participated in multiple hackathons, winning 3 regional competitions for innovative web solutions. Built a strong foundation in computer science fundamentals through self-study and practical application.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="journey-card fade-in">
+                        <div class="journey-header">
+                            <div class="journey-title">Key Achievements</div>
+                            <div class="journey-date">Milestones</div>
+                        </div>
+                        <div class="journey-description">
+                            <p><strong>Google Developer Scholarship:</strong> Awarded full scholarship for the Google Developer Nanodegree program in 2022 for outstanding performance in web development challenges.</p>
+                            <p><strong>Open Source Contributions:</strong> Contributed to 15+ open source projects including React, VS Code extensions, and developer tools with over 200 merged pull requests.</p>
+                            <p><strong>Mentorship:</strong> Started mentoring aspiring developers through online platforms, helping over 100 students begin their programming journey with personalized guidance.</p>
+                            <p><strong>Technical Writing:</strong> Published 20+ technical articles on Medium and Dev.to about web development best practices, reaching over 50,000 readers monthly.</p>
+                            <p><strong>Community Recognition:</strong> Featured in developer newsletters and invited as speaker at local tech meetups to share knowledge about modern web technologies.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -900,7 +1565,7 @@
     <section id="contact">
         <h1 class="section-title">Contact Me</h1>
         <div class="contact-container">
-            <div class="contact-info">
+            <div class="contact-info fade-in">
                 <h3>Get In Touch</h3>
                 <div class="contact-detail">
                     <i class="fas fa-envelope"></i>
@@ -952,7 +1617,7 @@
                 </div>
             </div>
             
-            <div class="contact-form">
+            <div class="contact-form fade-in">
                 <h3>Send a Message</h3>
                 <form id="contactForm">
                     <div class="form-group">
@@ -1075,16 +1740,36 @@
         const adminProjectsList = document.getElementById('adminProjectsList');
         const cancelEditBtn = document.getElementById('cancelEditBtn');
         const saveProjectBtn = document.getElementById('saveProjectBtn');
+        const loadingScreen = document.getElementById('loadingScreen');
+        const typedText = document.getElementById('typedText');
         
         // Variables
         let isAdminLoggedIn = false;
         let editingProjectId = null;
+        const textToType = "Hi, I'm Lunious";
+        let charIndex = 0;
+        let isDeleting = false;
+        let isEnd = false;
 
         // Initialize the page
         document.addEventListener('DOMContentLoaded', function() {
-            // Load projects
-            renderProjects();
-            renderAdminProjects();
+            // Start typing animation
+            typeText();
+            
+            // Load projects after a delay
+            setTimeout(() => {
+                renderProjects();
+                renderAdminProjects();
+                
+                // Hide loading screen
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                }, 500);
+                
+                // Initialize scroll animations
+                initScrollAnimations();
+            }, 2000);
             
             // Navigation active state on scroll
             window.addEventListener('scroll', highlightNavOnScroll);
@@ -1188,6 +1873,52 @@
             });
         });
         
+        // Typing animation
+        function typeText() {
+            const currentText = textToType.substring(0, charIndex);
+            typedText.innerHTML = currentText + `<span class="typed-cursor">|</span>`;
+            
+            if (!isDeleting && charIndex < textToType.length) {
+                charIndex++;
+                setTimeout(typeText, 100);
+            } else if (isDeleting && charIndex > 0) {
+                charIndex--;
+                setTimeout(typeText, 50);
+            } else if (!isDeleting && charIndex === textToType.length) {
+                isEnd = true;
+                setTimeout(() => {
+                    isDeleting = true;
+                    setTimeout(typeText, 1500);
+                }, 1500);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                isEnd = false;
+                setTimeout(typeText, 500);
+            }
+        }
+        
+        // Initialize scroll animations
+        function initScrollAnimations() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = () => {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            };
+            
+            // Initial check
+            fadeInOnScroll();
+            
+            // Check on scroll
+            window.addEventListener('scroll', fadeInOnScroll);
+        }
+        
         // Highlight navigation on scroll
         function highlightNavOnScroll() {
             const sections = document.querySelectorAll('section');
@@ -1234,7 +1965,7 @@
             
             projects.forEach(project => {
                 const projectCard = document.createElement('div');
-                projectCard.className = 'project-card';
+                projectCard.className = 'project-card fade-in';
                 projectCard.innerHTML = `
                     <div class="project-img">
                         <img src="${project.thumbnail}" alt="${project.name}">
@@ -1250,6 +1981,9 @@
                 `;
                 projectsGrid.appendChild(projectCard);
             });
+            
+            // Re-initialize animations for new elements
+            initScrollAnimations();
         }
         
         // Render projects in admin panel
